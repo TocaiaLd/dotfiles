@@ -1,0 +1,11 @@
+atrium
+clementine
+clipse
+esp-idf
+fluffychat-bin
+heroic-games-launcher-bin
+micro
+sysd-manager
+vscodium-bin
+wayle-bin
+zsh-theme-powerlevel10k-git
