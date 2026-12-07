@@ -2,7 +2,6 @@ atrium
 clementine
 clipse
 esp-idf
-fluffychat-bin
 heroic-games-launcher-bin
 micro
 sysd-manager
