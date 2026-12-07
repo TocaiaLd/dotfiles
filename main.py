@@ -1,3 +1,11 @@
+"""
+OBS1 = adicionar ckb-next
+OBS2 = colocar opcao de pular todas as opcoes
+OBS3 = criar arquivos diferentes para notebook e pc
+
+""" 
+
+
 import shutil
 
 from subprocess import run, CalledProcessError
@@ -13,46 +21,41 @@ def main():
         input("Updating the system. Press any key to continue. ")
         syu()
         
-        input("Updating the system fonts. Press any key to continue. ")
-        fonts()
+        # input("Updating the system fonts. Press any key to continue. ")
+        # fonts()
         
-        input("Updating the /etc/pacman.conf file. Press any key to continue. ")
-        add_multilib()
-        syu()
+        # input("Updating the /etc/pacman.conf file. Press any key to continue. ")
+        # add_multilib()
+        # syu()
         
-        input("Downloading the pacman packages. Press any key to continue. ")
-        download_pacman_packages()
+        # input("Downloading the pacman packages. Press any key to continue. ")
+        # download_pacman_packages()
         
-        input("Downloading and installing the yay. Press any key to continue. ")
-        install_yay()
+        # input("Downloading and installing the yay. Press any key to continue. ")
+        # install_yay()
 
-        input("Downloading the yay packages. Press any key to continue. ")
-        download_yay_packages()
+        # input("Downloading the yay packages. Press any key to continue. ")
+        # download_yay_packages()
 
-        input("Changing the shell to zsh. Press any key to continue. ")
-        zsh()
+        # input("Changing the shell to zsh. Press any key to continue. ")
+        # zsh()
         
-        input("Updating the zsh theme. Press any key to continue. ")
-        zsh_theme()
+        # input("Updating the zsh theme. Press any key to continue. ")
+        # zsh_theme()
 
-        input("\nStarting the udisk service. Press any key to continue. ")
-        udisk()
+        # input("\nStarting the udisk service. Press any key to continue. ")
+        # udisk()
         
-        input("Starting the atrium service. Press any key to continue. ")
-        atrium()
-
         input_bluez = input("Press y/Y to install bluetooth and start the service. ")
 
         if input_bluez.strip().lower() == "y":
             bluez() 
-        
-        input_ckb = input("Press y/Y to install ckb-next-daemon and start the service.")
-
-        if input_ckb.strip().lower() == "y":
-            ckb()
 
         input("Copying the config folders to $USER/.config. Press any key to continue.")
         config_files()
+
+        input("Starting the atrium service. Press any key to continue. ")
+        atrium()
 
     except CalledProcessError as e:
         print(f"Erro: {e.returncode}")
@@ -107,12 +110,6 @@ def bluez():
 def udisk():
     run(
         ["sudo", "systemctl", "enable", "--now", "udisks2"],
-        check=True
-    )
-
-def ckb():
-    run(
-        ["sudo", "systemctl", "enable", "--now", "ckb-next-daemon"],
         check=True
     )
 
